@@ -1,60 +1,67 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-  // Menu mobile
+  "use strict";
+
   const menuToggle = document.querySelector(".menu-toggle");
   const mainNav = document.querySelector(".main-nav");
 
+  function fecharMenu() {
+    if (!menuToggle || !mainNav) return;
+
+    mainNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu");
+  }
+
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("is-open");
+      const aberto = mainNav.classList.toggle("is-open");
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-expanded", String(aberto));
       menuToggle.setAttribute(
         "aria-label",
-        isOpen ? "Fechar menu" : "Abrir menu"
+        aberto ? "Fechar menu" : "Abrir menu"
       );
     });
 
     mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menu");
-      });
+      link.addEventListener("click", fecharMenu);
     });
 
     document.addEventListener("click", (event) => {
-      const clickedInsideMenu =
+      const clicouDentro =
         mainNav.contains(event.target) ||
         menuToggle.contains(event.target);
 
-      if (!clickedInsideMenu) {
-        mainNav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menu");
+      if (!clicouDentro) {
+        fecharMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        fecharMenu();
       }
     });
   }
 
-  // Atualização automática do ano
-  const yearElements = document.querySelectorAll("[data-year]");
-
-  yearElements.forEach((element) => {
+  // ANO AUTOMÁTICO NO RODAPÉ
+  document.querySelectorAll("[data-year]").forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
 
-  // Animação suave para links internos
+  // ROLAGEM SUAVE
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
-      const targetId = link.getAttribute("href");
+      const destino = link.getAttribute("href");
 
-      if (!targetId || targetId === "#") return;
+      if (!destino || destino === "#") return;
 
-      const target = document.querySelector(targetId);
+      const elemento = document.querySelector(destino);
 
-      if (target) {
+      if (elemento) {
         event.preventDefault();
-        target.scrollIntoView({
+
+        elemento.scrollIntoView({
           behavior: "smooth",
           block: "start"
         });
@@ -62,4 +69,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
