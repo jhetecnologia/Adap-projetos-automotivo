@@ -1,3 +1,4 @@
+
 :root {
   --green-deep: #14251e;
   --green-dark: #1c382b;
@@ -610,21 +611,21 @@ button {
   background: var(--green-deep);
 }
 
-
+/* Imagem da equipe */
 .feature-photo {
   min-height: 520px;
-  background-image:
-    linear-gradient(
-      0deg,
-      rgba(15, 34, 24, 0.12),
-      rgba(15, 34, 24, 0.12)
-    ),
-    url("https://adventurefitouts.com/cdn/shop/products/AF_1024x1024.jpg?v=1659861190");
-
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
+  background-color: var(--green-deep);
 }
 
+.feature-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
 
 .feature-panel {
   display: flex;
@@ -1430,6 +1431,7 @@ button {
   background-position: center;
 }
 
+
 /* =====================================================
    IMAGENS DOS 7 SERVIÇOS
 ===================================================== */
@@ -1482,22 +1484,6 @@ button {
   background-position: center;
 }
 
-/* =====================================================
-   DIFERENCIAL
-===================================================== */
-
-.feature-photo {
-  background-image:
-    linear-gradient(
-      0deg,
-      rgba(15, 34, 24, 0.12),
-      rgba(15, 34, 24, 0.12)
-    ),
-    url("https://adventurefitouts.com/cdn/shop/products/AF_1024x1024.jpg?v=1659861190");
-
-  background-size: cover;
-  background-position: center;
-}
 
 /* =====================================================
    GALERIA DE PROJETOS
@@ -1541,7 +1527,12 @@ button {
   background-size: cover;
   background-position: center;
 }
-/* IMAGEM - NOSSO DIFERENCIAL */
+
+
+/* =====================================================
+   IMAGEM - NOSSO DIFERENCIAL
+===================================================== */
+
 .feature-photo {
   min-height: 520px;
   overflow: hidden;
@@ -1556,6 +1547,7 @@ button {
   object-fit: cover;
   object-position: center;
 }
+
 
 /* AJUSTE PARA CELULAR */
 @media (max-width: 768px) {
